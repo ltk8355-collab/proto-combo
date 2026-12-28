@@ -110,12 +110,12 @@ button, input, select, textarea { font-family: inherit; }
 }
 .nav {
   max-width: 820px; margin: 0 auto;
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 .nav-btn {
   border: none; background: transparent;
   padding: 11px 4px 10px;
-  font-size: clamp(11.5px, 3.1vw, 13px);
+  font-size: clamp(10.5px, 2.8vw, 12.5px);
   font-weight: 800; color: var(--dim);
   cursor: pointer; white-space: nowrap;
   position: relative;
@@ -379,6 +379,77 @@ button, input, select, textarea { font-family: inherit; }
   box-shadow: 0 4px 12px rgba(29,78,216,0.22);
 }
 
+/* WDL 78 (축구토토 승무패 14경기) */
+.wdl-banner {
+  background: linear-gradient(135deg, #0a2246 0%, #1d4ed8 65%, #b91c1c 100%);
+  color: #fff; border-radius: 14px; padding: 13px 14px; margin-bottom: 10px;
+  box-shadow: var(--shadow);
+}
+.wdl-banner-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px;
+}
+.wdl-carry {
+  background: var(--red); color: #fff; font-size: 11px; font-weight: 900;
+  padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+}
+.wdl-banner h2 { margin: 0 0 3px; font-size: 16px; font-weight: 900; }
+.wdl-banner p { margin: 0; font-size: 11.5px; color: #dbeafe; line-height: 1.4; }
+.wdl-summary {
+  background: #fff; border: 2px solid var(--navy); border-radius: 13px;
+  padding: 11px 12px; margin-bottom: 10px; box-shadow: var(--shadow);
+  position: sticky; top: 43px; z-index: 15;
+}
+.wdl-sum-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.wdl-sum-stats { font-size: 12px; color: var(--muted); font-weight: 700; }
+.wdl-sum-stats b { color: var(--navy); font-weight: 900; }
+.wdl-sum-price { font-size: 16px; font-weight: 900; color: var(--red); white-space: nowrap; }
+.wdl-warn {
+  margin-top: 6px; font-size: 11px; font-weight: 800; color: var(--red);
+  background: var(--red-soft); border: 1px solid var(--red-line);
+  border-radius: 7px; padding: 5px 8px; display: none;
+}
+.wdl-warn.show { display: block; }
+.wdl-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  padding: 10px 11px; margin-bottom: 7px; box-shadow: var(--shadow);
+}
+.wdl-card.dbl { border-left: 4px solid var(--blue); }
+.wdl-card.trp { border-left: 4px solid var(--red); }
+.wdl-type-badge {
+  font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+}
+.wdl-type-badge.sgl { background: #f1f5f9; color: var(--navy); }
+.wdl-type-badge.dbl { background: var(--blue-soft); color: var(--blue); border: 1px solid var(--blue-line); }
+.wdl-type-badge.trp { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-line); }
+.wdl-type-badge.none { background: #fff7ed; color: #c2410c; }
+.wdl-pick-tip {
+  font-size: 10.5px; font-weight: 800; color: var(--blue);
+  background: var(--blue-soft); padding: 2px 7px; border-radius: 5px;
+  white-space: nowrap;
+}
+.wdl-pick-tip.alert { background: var(--red-soft); color: var(--red); }
+.wdl-btn-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-top: 6px; }
+.wdl-btn {
+  border: 1.5px solid #cbd5e1; background: #f8fafc; color: var(--ink);
+  border-radius: 8px; padding: 7px 4px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+}
+.wdl-btn.on {
+  background: var(--blue); border-color: var(--blue); color: #fff;
+}
+.wdl-btn.on.rec {
+  background: var(--navy); border-color: var(--navy);
+}
+.wdl-btn.on.dbl-hl {
+  background: linear-gradient(180deg, var(--blue) 0%, #1e40af 100%);
+}
+.wdl-btn .k { font-size: 12px; font-weight: 900; }
+.wdl-btn .p { font-size: 10px; font-weight: 700; opacity: 0.85; }
+.wdl-btn .o { font-size: 9.5px; font-weight: 700; color: var(--red); }
+.wdl-btn.on .o { color: #fecaca; }
+
 /* INSIGHTS */
 .ins-card {
   background: var(--card); border: 1px solid var(--line);
@@ -511,10 +582,11 @@ button, input, select, textarea { font-family: inherit; }
 
 <nav class="nav-wrap">
   <div class="nav">
-    <button class="nav-btn active" data-tab="combos">추천 조합</button>
+    <button class="nav-btn active" data-tab="combos">프로토 추천</button>
+    <button class="nav-btn" data-tab="wdl">승무패78</button>
     <button class="nav-btn" data-tab="matches">전체 48경기</button>
     <button class="nav-btn" data-tab="auto">자동 조합기</button>
-    <button class="nav-btn" data-tab="insights">회차 인사이트</button>
+    <button class="nav-btn" data-tab="insights">인사이트</button>
   </div>
 </nav>
 
@@ -541,6 +613,46 @@ button, input, select, textarea { font-family: inherit; }
       <span class="sec-sub">종료 6경기 정배 5승 · 쏠림 TOP 3</span>
     </div>
     <div class="ins-card" id="comboHotBox"></div>
+  </section>
+
+  <!-- TAB WDL: SOCCER TOTO 14 MATCHES (78회차) -->
+  <section id="tab-wdl" class="panel">
+    <div class="wdl-banner">
+      <div class="wdl-banner-top">
+        <span class="wdl-carry">🔥 1등 이월 5.18억 (1회)</span>
+        <span style="font-size:11px;font-weight:700;color:#dbeafe">마감 12/29(화) 23:00</span>
+      </div>
+      <h2>⚽ 축구토토 승무패 78회차 · 14경기</h2>
+      <p>EPL 10경기 · EFL챔 4경기 | 판매액 2.86억 원 · 각 경기 승/무/패 1개(단식)·2개(더블)·3개(트리플) 자유 조합 (1조합=1,000원)</p>
+    </div>
+
+    <div class="chip-row" id="wdlPresetRow">
+      <button class="chip red active" data-wp="single">단식 기본 (1,000원)</button>
+      <button class="chip blue-soft" data-wp="d4">추천 복식 4경기 (16,000원)</button>
+      <button class="chip blue-soft" data-wp="d5">밸런스 복식 5경기 (32,000원)</button>
+      <button class="chip blue-soft" data-wp="d6">공격 복식 6경기 (64,000원)</button>
+      <button class="chip" data-wp="clear">초기화</button>
+    </div>
+
+    <div class="wdl-summary">
+      <div class="wdl-sum-top">
+        <div class="wdl-sum-stats">
+          완료 <b id="wdlDone">14</b>/14 · 단식 <b id="wdlSgl">14</b> · 더블 <b id="wdlDbl">0</b> · 트리플 <b id="wdlTrp">0</b>
+        </div>
+        <div class="wdl-sum-price" id="wdlTotalTxt">1조합 · 1,000원</div>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:8px">
+        <button class="btn-add" id="btnWdlCopy" style="flex:1;background:var(--red)">마킹용 요약 복사</button>
+        <a href="https://www.betman.co.kr" target="_blank" rel="noopener" class="chip blue-soft" style="text-decoration:none;display:inline-flex;align-items:center">베트맨 열기 ↗</a>
+      </div>
+      <div class="wdl-warn" id="wdlWarn">⚠️ 1회 구매 한도(100조합 / 100,000원)를 초과했어요! 복식 경기를 조금 줄여 주세요.</div>
+    </div>
+
+    <div class="sec-head" style="margin-top:4px">
+      <h2 class="sec-title">14경기 예상 답안 · 단식/복식 조합기</h2>
+      <span class="sec-sub">투표율 12/28 21:00 기준</span>
+    </div>
+    <div id="wdlList"></div>
   </section>
 
   <!-- TAB 2: ALL 48 MATCHES -->
@@ -705,7 +817,10 @@ button, input, select, textarea { font-family: inherit; }
       <div class="combo-pay" style="color:#dbeafe">
         총 <b id="mOdds" style="color:#ff8a8a">1.00배</b> · 예상 환급 <b id="mPay" style="color:#fff">0원</b>
       </div>
-      <button class="btn-add" id="btnCopySlip" style="background:var(--red)">조합 텍스트 복사</button>
+      <div style="display:flex;gap:6px">
+        <a href="https://www.betman.co.kr" target="_blank" rel="noopener" class="slip-btn-sub" style="text-decoration:none;display:inline-flex;align-items:center;border-color:rgba(255,255,255,0.4)">베트맨 ↗</a>
+        <button class="btn-add" id="btnCopySlip" style="background:var(--red)">조합 텍스트 복사</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1340,7 +1455,158 @@ document.getElementById("btnResetJson").onclick = () => {
   showToast("154회 원본으로 복구했어요!");
 };
 
+
+// === WDL 78 (축구토토 승무패 14경기) ===
+// Source: sharppick.app/wdl/2026/78/ (2026.12.28 21:00 기준 투표율 + 프로토 154회 배당)
+const WDL_78 = [
+  {n:1, dt:"12/30 03:00", lg:"EFL챔", h:"렉섬", a:"블랙번", vw:63.8, vd:22.1, vl:14.1, ow:1.66, od:3.40, ol:4.15, rec:["w"], dbl:["w","d"], tip:"예상: 승 (단식 추천)"},
+  {n:2, dt:"12/30 04:30", lg:"EPL", h:"헐 시티", a:"리즈U", vw:25.4, vd:37.4, vl:37.2, ow:4.00, od:3.35, ol:1.70, rec:["l"], dbl:["d","l"], tip:"무·패 박빙 (복식 1순위)", alert:true},
+  {n:3, dt:"12/30 04:30", lg:"EPL", h:"토트넘", a:"브라이턴", vw:22.1, vd:31.2, vl:46.7, ow:2.55, od:3.40, ol:2.22, rec:["l"], dbl:["w","l"], tip:"해외 승33.5% vs 투표22.1% 이변주의", alert:true},
+  {n:4, dt:"12/30 04:45", lg:"EFL챔", h:"밀월", a:"포츠머스", vw:40.1, vd:36.1, vl:23.8, ow:1.92, od:3.20, ol:3.30, rec:["w"], dbl:["w","d"], tip:"승·무 접전 (복식 후보)", alert:true},
+  {n:5, dt:"12/30 04:45", lg:"EFL챔", h:"스완지C", a:"QPR", vw:59.7, vd:22.8, vl:17.5, ow:2.07, od:3.45, ol:2.75, rec:["w"], dbl:["w","d"], tip:"예상: 승 (홈 강세)"},
+  {n:6, dt:"12/30 05:15", lg:"EFL챔", h:"사우샘프턴", a:"웨스트햄", vw:35.3, vd:36.7, vl:28.0, ow:2.45, od:3.55, ol:2.24, rec:["d"], dbl:["w","d"], tip:"초접전 3파전 (복식 추천)", alert:true},
+  {n:7, dt:"12/30 05:15", lg:"EPL", h:"에버턴", a:"맨체스터C", vw:7.0, vd:12.2, vl:80.7, ow:4.10, od:3.90, ol:1.57, rec:["l"], dbl:["l"], tip:"예상: 패 (축 고정)"},
+  {n:8, dt:"12/31 04:30", lg:"EPL", h:"코번트리", a:"브렌트퍼드", vw:15.3, vd:19.9, vl:64.8, rec:["l"], dbl:["l"], tip:"예상: 패 (원정 우세)"},
+  {n:9, dt:"12/31 04:30", lg:"EPL", h:"크리스털P", a:"본머스", vw:32.4, vd:34.5, vl:33.1, rec:["d"], dbl:["w","l"], tip:"33% 대등 (복식 필수 후보)", alert:true},
+  {n:10, dt:"12/31 04:30", lg:"EPL", h:"풀럼", a:"아스널", vw:5.8, vd:10.9, vl:83.2, rec:["l"], dbl:["l"], tip:"예상: 패 (최다 쏠림 축)"},
+  {n:11, dt:"12/31 04:30", lg:"EPL", h:"맨체스터U", a:"선덜랜드", vw:67.2, vd:21.3, vl:11.5, rec:["w"], dbl:["w"], tip:"예상: 승 (단식 축)"},
+  {n:12, dt:"12/31 04:30", lg:"EPL", h:"뉴캐슬U", a:"노팅엄F", vw:69.3, vd:19.0, vl:11.6, rec:["w"], dbl:["w"], tip:"예상: 승 (단식 축)"},
+  {n:13, dt:"12/31 05:15", lg:"EPL", h:"애스턴 빌라", a:"리버풀", vw:36.7, vd:32.9, vl:30.5, rec:["w"], dbl:["w","l"], tip:"빅매치 박빙 (복식 추천)", alert:true},
+  {n:14, dt:"12/31 05:15", lg:"EPL", h:"입스위치", a:"첼시", vw:7.8, vd:12.5, vl:79.7, rec:["l"], dbl:["l"], tip:"예상: 패 (축 고정)"}
+];
+
+let WDL_SEL = {}; // { n: Set(['w','d','l']) }
+
+function applyWdlPreset(mode) {
+  WDL_SEL = {};
+  if (mode === "clear") {
+    WDL_78.forEach(g => WDL_SEL[g.n] = new Set());
+  } else if (mode === "single") {
+    WDL_78.forEach(g => WDL_SEL[g.n] = new Set(g.rec));
+  } else if (mode === "d4") {
+    const dbls = [2, 3, 9, 13];
+    WDL_78.forEach(g => WDL_SEL[g.n] = new Set(dbls.includes(g.n) ? g.dbl : g.rec));
+  } else if (mode === "d5") {
+    const dbls = [2, 3, 6, 9, 13];
+    WDL_78.forEach(g => WDL_SEL[g.n] = new Set(dbls.includes(g.n) ? g.dbl : g.rec));
+  } else if (mode === "d6") {
+    const dbls = [2, 3, 4, 6, 9, 13];
+    WDL_78.forEach(g => WDL_SEL[g.n] = new Set(dbls.includes(g.n) ? g.dbl : g.rec));
+  }
+  renderWdl();
+}
+
+function renderWdl() {
+  let done = 0, sgl = 0, dbl = 0, trp = 0, combos = 1;
+  WDL_78.forEach(g => {
+    const cnt = (WDL_SEL[g.n] || new Set()).size;
+    if (cnt > 0) done++;
+    if (cnt === 1) sgl++;
+    else if (cnt === 2) dbl++;
+    else if (cnt === 3) trp++;
+    combos *= (cnt > 0 ? cnt : 0);
+  });
+  const totalCost = done === 14 ? combos * 1000 : 0;
+  document.getElementById("wdlDone").textContent = done;
+  document.getElementById("wdlSgl").textContent = sgl;
+  document.getElementById("wdlDbl").textContent = dbl;
+  document.getElementById("wdlTrp").textContent = trp;
+  document.getElementById("wdlTotalTxt").textContent = done === 14
+    ? `${fmt(combos)}조합 · ${fmt(totalCost)}원`
+    : `${14 - done}경기 미선택`;
+  document.getElementById("wdlWarn").classList.toggle("show", totalCost > 100000);
+
+  const list = document.getElementById("wdlList");
+  list.innerHTML = WDL_78.map(g => {
+    const sel = WDL_SEL[g.n] || new Set();
+    const cnt = sel.size;
+    const tCls = cnt === 1 ? "sgl" : cnt === 2 ? "dbl" : cnt === 3 ? "trp" : "none";
+    const tTxt = cnt === 1 ? "단식" : cnt === 2 ? "더블 복식" : cnt === 3 ? "트리플 복식" : "미선택";
+    const cardCls = cnt === 2 ? "dbl" : cnt === 3 ? "trp" : "";
+    const opts = [
+      { k: "w", lbl: "승", v: g.vw, o: g.ow },
+      { k: "d", lbl: "무", v: g.vd, o: g.od },
+      { k: "l", lbl: "패", v: g.vl, o: g.ol }
+    ];
+    return `
+      <div class="wdl-card ${cardCls}">
+        <div class="m-head" style="margin-bottom:5px">
+          <div class="m-meta">
+            <span class="m-num">${String(g.n).padStart(2,"0")}</span>
+            <span class="m-lg">⚽ ${g.lg}</span>
+            <span class="m-time">${g.dt}</span>
+          </div>
+          <span class="wdl-type-badge ${tCls}">${tTxt}</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap">
+          <div class="m-team-names" style="font-size:13.5px">${g.h}<span class="vs">vs</span>${g.a}</div>
+          <span class="wdl-pick-tip ${g.alert ? "alert" : ""}">${g.tip}</span>
+        </div>
+        <div class="wdl-btn-row">
+          ${opts.map(op => {
+            const on = sel.has(op.k);
+            const isRec = g.rec.includes(op.k);
+            return `
+              <button class="wdl-btn ${on ? "on" : ""} ${isRec ? "rec" : ""}" data-wdl="${g.n}:${op.k}">
+                <span class="k">${op.lbl}${isRec ? " ★" : ""}</span>
+                <span class="p">투표 ${op.v.toFixed(1)}%</span>
+                ${op.o ? `<span class="o">프로토 ${op.o.toFixed(2)}</span>` : ""}
+              </button>
+            `;
+          }).join("")}
+        </div>
+        <div class="buy-bar-wrap" style="margin-top:6px">
+          <div class="buy-bar">
+            <div class="buy-seg h" style="width:${g.vw}%"></div>
+            <div class="buy-seg d" style="width:${g.vd}%"></div>
+            <div class="buy-seg a" style="width:${g.vl}%"></div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  list.querySelectorAll("[data-wdl]").forEach(btn => {
+    btn.onclick = () => {
+      const [nStr, k] = btn.dataset.wdl.split(":");
+      const n = Number(nStr);
+      if (!WDL_SEL[n]) WDL_SEL[n] = new Set();
+      if (WDL_SEL[n].has(k)) WDL_SEL[n].delete(k);
+      else WDL_SEL[n].add(k);
+      renderWdl();
+    };
+  });
+}
+
+document.querySelectorAll("#wdlPresetRow .chip").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("#wdlPresetRow .chip").forEach(x => x.classList.remove("active"));
+    btn.classList.add("active");
+    applyWdlPreset(btn.dataset.wp);
+  };
+});
+
+document.getElementById("btnWdlCopy").onclick = () => {
+  const lblMap = { w: "승", d: "무", l: "패" };
+  let combos = 1, done = 0;
+  const rows = WDL_78.map(g => {
+    const sel = Array.from(WDL_SEL[g.n] || []).sort((a,b)=>"wdl".indexOf(a)-"wdl".indexOf(b));
+    if (sel.length) { done++; combos *= sel.length; }
+    const tag = sel.length === 1 ? "단식" : sel.length === 2 ? "복식(2)" : sel.length === 3 ? "복식(3)" : "미선택";
+    return `${String(g.n).padStart(2,"0")} ${g.h} vs ${g.a} : ${sel.map(k=>lblMap[k]).join(",") || "-"} (${tag})`;
+  });
+  if (done < 14) return showToast(`아직 ${14 - done}경기가 미선택이에요!`);
+  const text = [
+    `[축구토토 승무패 78회차 · ${fmt(combos)}조합 · ${fmt(combos*1000)}원]`,
+    `1등 이월금: 5.18억 원 | 마감: 12/29(화) 23:00`,
+    ...rows,
+    `※ 참고용 예상 답안·조합기이며 적중을 보장하지 않습니다.`
+  ].join("\n");
+  navigator.clipboard?.writeText(text).then(() => showToast("승무패 78회 마킹표 복사 완료!")).catch(() => showToast("복사 권한을 확인해 주세요."));
+};
+
 // INIT
+applyWdlPreset("single");
 renderCombos();
 renderMatches();
 generateCombos();

@@ -19,8 +19,8 @@
   --bg: #f1f5f9;
   --card: #ffffff;
   --ink: #0f172a;
-  --muted: #475569;
-  --dim: #64748b;
+  --muted: #1e293b;
+  --dim: #334155;
   --line: #e2e8f0;
   --gold: #b45309;
   --gold-soft: #fffbeb;
@@ -85,7 +85,7 @@ button, input, select, textarea { font-family: inherit; }
 }
 .topbar h1 span { color: #ffe4e6; }
 .topbar-sub {
-  margin: 0 0 12px; font-size: 12.5px; color: #eff6ff; line-height: 1.4;
+  margin: 0 0 12px; font-size: 13.5px; color: #ffffff; line-height: 1.45; font-weight: 500;
 }
 .kpi-strip {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
@@ -99,7 +99,7 @@ button, input, select, textarea { font-family: inherit; }
 }
 .kpi-v { font-size: clamp(13px, 3.6vw, 16px); font-weight: 900; color: #fff; line-height: 1.15; }
 .kpi-v.red { color: #fde68a; }
-.kpi-l { font-size: 10.5px; color: #dbeafe; margin-top: 2px; white-space: nowrap; }
+.kpi-l { font-size: 11.5px; color: #eff6ff; margin-top: 2px; white-space: nowrap; font-weight: 600; }
 
 /* STICKY NAV TABS */
 .nav-wrap {
@@ -115,7 +115,7 @@ button, input, select, textarea { font-family: inherit; }
 .nav-btn {
   border: none; background: transparent;
   padding: 11px 4px 10px;
-  font-size: clamp(10.5px, 2.8vw, 12.5px);
+  font-size: clamp(11.5px, 3vw, 13.5px);
   font-weight: 800; color: var(--dim);
   cursor: pointer; white-space: nowrap;
   position: relative;
@@ -140,7 +140,7 @@ button, input, select, textarea { font-family: inherit; }
 .chip {
   border: 1px solid var(--line); background: #fff; color: var(--muted);
   border-radius: 999px; padding: 6px 12px;
-  font-size: 12px; font-weight: 700; cursor: pointer;
+  font-size: 13px; font-weight: 800; cursor: pointer;
   white-space: nowrap; flex: 0 0 auto;
 }
 .chip.active {
@@ -162,14 +162,14 @@ button, input, select, textarea { font-family: inherit; }
   margin: 14px 2px 8px;
 }
 .sec-title {
-  font-size: 14.5px; font-weight: 900; color: var(--navy);
+  font-size: 16px; font-weight: 900; color: #0f172a;
   display: flex; align-items: center; gap: 6px; margin: 0;
 }
 .sec-title::before {
   content: ""; width: 4px; height: 15px; border-radius: 2px; background: var(--red);
   display: inline-block;
 }
-.sec-sub { font-size: 11.5px; color: var(--dim); font-weight: 600; }
+.sec-sub { font-size: 12.5px; color: #334155; font-weight: 700; }
 
 /* COMBO STRATEGY CARDS */
 .combo-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
@@ -193,7 +193,7 @@ button, input, select, textarea { font-family: inherit; }
   margin-bottom: 8px;
 }
 .combo-badge {
-  display: inline-block; font-size: 10.5px; font-weight: 800;
+  display: inline-block; font-size: 11.5px; font-weight: 800;
   padding: 2px 7px; border-radius: 6px; margin-bottom: 4px;
   background: var(--blue-soft); color: var(--blue);
 }
@@ -201,8 +201,8 @@ button, input, select, textarea { font-family: inherit; }
 .combo-card.lotto .combo-badge {
   background: var(--red-soft); color: var(--red);
 }
-.combo-name { font-size: 15px; font-weight: 900; color: var(--navy); margin: 0; }
-.combo-desc { font-size: 11.5px; color: var(--dim); margin: 3px 0 0; line-height: 1.35; }
+.combo-name { font-size: 16.5px; font-weight: 900; color: #0f172a; margin: 0; }
+.combo-desc { font-size: 12.5px; color: #334155; margin: 4px 0 0; line-height: 1.4; font-weight: 500; }
 .combo-odds {
   text-align: right; flex-shrink: 0;
 }
@@ -213,29 +213,29 @@ button, input, select, textarea { font-family: inherit; }
 
 .pick-list { margin: 8px 0 10px; border-top: 1px dashed var(--line); padding-top: 6px; }
 .pick-row {
-  display: flex; align-items: center; justify-content: space-between; gap: 6px;
-  padding: 5px 0; border-bottom: 1px solid #f1f5f9;
-  font-size: 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 0; border-bottom: 1px solid #e2e8f0;
+  font-size: 13.5px;
 }
 .pick-row:last-child { border-bottom: none; }
 .pick-left { min-width: 0; flex: 1; }
-.pick-meta { font-size: 10px; color: var(--dim); font-weight: 700; }
+.pick-meta { font-size: 11.5px; color: #475569; font-weight: 700; }
 .pick-match { font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pick-right {
   display: flex; align-items: center; gap: 5px; flex-shrink: 0;
 }
 .pick-tag {
-  font-size: 10.5px; font-weight: 800; padding: 2px 6px; border-radius: 5px;
+  font-size: 12px; font-weight: 800; padding: 3px 7px; border-radius: 6px;
   background: var(--blue-soft); color: var(--blue); white-space: nowrap;
 }
 .pick-tag.red { background: var(--red-soft); color: var(--red); }
-.pick-odd { font-size: 12.5px; font-weight: 900; color: var(--navy); min-width: 34px; text-align: right; }
+.pick-odd { font-size: 14px; font-weight: 900; color: #0f172a; min-width: 38px; text-align: right; }
 
 .combo-foot {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   background: #f8fafc; border-radius: 9px; padding: 8px 10px; margin-top: auto;
 }
-.combo-pay { font-size: 11.5px; color: var(--muted); }
+.combo-pay { font-size: 13px; color: #1e293b; font-weight: 600; }
 .combo-pay b { color: var(--navy); font-weight: 900; }
 .btn-add {
   border: none; background: var(--blue); color: #fff;
@@ -256,20 +256,20 @@ button, input, select, textarea { font-family: inherit; }
 .match-card.upcoming { border-style: dashed; border-color: #cbd5e1; background: #fafcff; }
 .m-head {
   display: flex; align-items: center; justify-content: space-between; gap: 6px;
-  margin-bottom: 7px; font-size: 11px;
+  margin-bottom: 8px; font-size: 12px;
 }
 .m-meta { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; min-width: 0; overflow: hidden; }
 .m-num {
-  background: var(--navy); color: #fff; font-weight: 800;
-  padding: 2px 6px; border-radius: 5px; font-size: 10px; flex-shrink: 0;
+  background: var(--navy); color: #fff; font-weight: 900;
+  padding: 2px 7px; border-radius: 5px; font-size: 11.5px; flex-shrink: 0;
 }
 .m-lg {
-  font-weight: 800; color: var(--blue); background: var(--blue-soft);
-  padding: 2px 6px; border-radius: 5px; font-size: 10px; white-space: nowrap; flex-shrink: 0;
+  font-weight: 800; color: #1e40af; background: var(--blue-soft);
+  padding: 2px 7px; border-radius: 5px; font-size: 11.5px; white-space: nowrap; flex-shrink: 0;
 }
 .m-lg.vb { color: #7c3aed; background: #f5f3ff; }
 .m-lg.bb { color: #c2410c; background: #fff7ed; }
-.m-time { color: var(--dim); font-weight: 700; white-space: nowrap; font-size: 10.5px; }
+.m-time { color: #334155; font-weight: 700; white-space: nowrap; font-size: 12px; }
 .m-status {
   font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
 }
@@ -281,7 +281,7 @@ button, input, select, textarea { font-family: inherit; }
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   margin-bottom: 8px;
 }
-.m-team-names { font-size: 14px; font-weight: 800; color: var(--ink); line-height: 1.25; }
+.m-team-names { font-size: 15.5px; font-weight: 900; color: #0f172a; line-height: 1.3; }
 .m-team-names .vs { color: var(--dim); font-weight: 600; font-size: 11px; margin: 0 4px; }
 .m-score {
   font-size: 15px; font-weight: 900; color: var(--red);
@@ -307,12 +307,12 @@ button, input, select, textarea { font-family: inherit; }
 .odd-btn.picked .odd-sub,
 .odd-btn.picked .odd-pct,
 .odd-btn.picked .odd-chg { color: #dbeafe !important; }
-.odd-lbl { font-size: 10.5px; font-weight: 700; opacity: 0.85; white-space: nowrap; }
-.odd-val { font-size: 14.5px; font-weight: 900; line-height: 1.1; }
+.odd-lbl { font-size: 12px; font-weight: 800; opacity: 1; white-space: nowrap; }
+.odd-val { font-size: 16px; font-weight: 900; line-height: 1.15; }
 .odd-chg { font-size: 9.5px; font-weight: 800; }
 .odd-chg.up { color: var(--red); }
 .odd-chg.dn { color: var(--blue); }
-.odd-pct { font-size: 9.5px; color: var(--dim); font-weight: 700; }
+.odd-pct { font-size: 11px; color: #334155; font-weight: 700; }
 
 /* BUY RATE BAR */
 .buy-bar-wrap { margin-top: 7px; }
@@ -323,8 +323,8 @@ button, input, select, textarea { font-family: inherit; }
 .buy-seg.d { background: #94a3b8; }
 .buy-seg.a { background: var(--red); }
 .buy-labels {
-  display: flex; justify-content: space-between; font-size: 10px;
-  color: var(--dim); font-weight: 700; margin-top: 3px;
+  display: flex; justify-content: space-between; font-size: 11.5px;
+  color: #334155; font-weight: 700; margin-top: 4px;
 }
 
 .m-extra {
@@ -402,9 +402,9 @@ button, input, select, textarea { font-family: inherit; }
 .wdl-sum-top {
   display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
 }
-.wdl-sum-stats { font-size: 12px; color: var(--muted); font-weight: 700; }
+.wdl-sum-stats { font-size: 13.5px; color: #0f172a; font-weight: 700; }
 .wdl-sum-stats b { color: var(--navy); font-weight: 900; }
-.wdl-sum-price { font-size: 16px; font-weight: 900; color: var(--red); white-space: nowrap; }
+.wdl-sum-price { font-size: 18px; font-weight: 900; color: #b91c1c; white-space: nowrap; }
 .wdl-warn {
   margin-top: 6px; font-size: 11px; font-weight: 800; color: var(--red);
   background: var(--red-soft); border: 1px solid var(--red-line);
@@ -412,29 +412,29 @@ button, input, select, textarea { font-family: inherit; }
 }
 .wdl-warn.show { display: block; }
 .wdl-card {
-  background: #fff; border: 1px solid var(--line); border-radius: 12px;
-  padding: 10px 11px; margin-bottom: 7px; box-shadow: var(--shadow);
+  background: #fff; border: 1px solid #cbd5e1; border-radius: 12px;
+  padding: 12px 13px; margin-bottom: 9px; box-shadow: var(--shadow);
 }
 .wdl-card.dbl { border-left: 4px solid var(--blue); }
 .wdl-card.trp { border-left: 4px solid var(--red); }
 .wdl-type-badge {
-  font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+  font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; white-space: nowrap;
 }
 .wdl-type-badge.sgl { background: #f1f5f9; color: var(--navy); }
 .wdl-type-badge.dbl { background: var(--blue-soft); color: var(--blue); border: 1px solid var(--blue-line); }
 .wdl-type-badge.trp { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-line); }
 .wdl-type-badge.none { background: #fff7ed; color: #c2410c; }
 .wdl-pick-tip {
-  font-size: 10.5px; font-weight: 800; color: var(--blue);
-  background: var(--blue-soft); padding: 2px 7px; border-radius: 5px;
+  font-size: 12px; font-weight: 800; color: #1e40af;
+  background: var(--blue-soft); padding: 3px 8px; border-radius: 6px;
   white-space: nowrap;
 }
 .wdl-pick-tip.alert { background: var(--red-soft); color: var(--red); }
 .wdl-btn-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-top: 6px; }
 .wdl-btn {
-  border: 1.5px solid #cbd5e1; background: #f8fafc; color: var(--ink);
-  border-radius: 8px; padding: 7px 4px; cursor: pointer;
-  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  border: 1.5px solid #94a3b8; background: #ffffff; color: #0f172a;
+  border-radius: 9px; padding: 9px 4px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
 }
 .wdl-btn.on {
   background: var(--blue); border-color: var(--blue); color: #fff;
@@ -445,10 +445,10 @@ button, input, select, textarea { font-family: inherit; }
 .wdl-btn.on.dbl-hl {
   background: linear-gradient(180deg, var(--blue) 0%, #1e40af 100%);
 }
-.wdl-btn .k { font-size: 12px; font-weight: 900; }
-.wdl-btn .p { font-size: 10px; font-weight: 700; opacity: 0.85; }
-.wdl-btn .o { font-size: 9.5px; font-weight: 700; color: var(--red); }
-.wdl-btn.on .o { color: #fecaca; }
+.wdl-btn .k { font-size: 15px; font-weight: 900; line-height: 1.1; }
+.wdl-btn .p { font-size: 11.5px; font-weight: 700; opacity: 1; }
+.wdl-btn .o { font-size: 11px; font-weight: 800; color: #b91c1c; }
+.wdl-btn.on .o { color: #fef08a; }
 
 /* INSIGHTS */
 .ins-card {
@@ -623,14 +623,16 @@ button, input, select, textarea { font-family: inherit; }
         <span style="font-size:11px;font-weight:700;color:#dbeafe">마감 12/29(화) 23:00</span>
       </div>
       <h2>⚽ 축구토토 승무패 78회차 · 14경기</h2>
-      <p>EPL 10경기 · EFL챔 4경기 | 판매액 2.86억 원 · 각 경기 승/무/패 1개(단식)·2개(더블)·3개(트리플) 자유 조합 (1조합=1,000원)</p>
+      <p>EPL 10경기 · EFL챔 4경기 | 판매액 2.86억 원 · 1천 · 1.6만 · 3.2만 · 4.8만 · 6.4만 · 9.6만(한도 직전) 원클릭 복식 프리셋 & 자유 조합</p>
     </div>
 
     <div class="chip-row" id="wdlPresetRow">
-      <button class="chip red active" data-wp="single">단식 기본 (1,000원)</button>
-      <button class="chip blue-soft" data-wp="d4">추천 복식 4경기 (16,000원)</button>
-      <button class="chip blue-soft" data-wp="d5">밸런스 복식 5경기 (32,000원)</button>
-      <button class="chip blue-soft" data-wp="d6">공격 복식 6경기 (64,000원)</button>
+      <button class="chip red active" data-wp="single">단식 (1,000원)</button>
+      <button class="chip blue-soft" data-wp="d4">더블4 (16,000원)</button>
+      <button class="chip blue-soft" data-wp="d5">더블5 (32,000원)</button>
+      <button class="chip blue-soft" data-wp="d4t1">더블4+트리플1 (48,000원)</button>
+      <button class="chip blue-soft" data-wp="d6">더블6 (64,000원)</button>
+      <button class="chip blue-soft" data-wp="d5t1">더블5+트리플1 (96,000원)</button>
       <button class="chip" data-wp="clear">초기화</button>
     </div>
 
@@ -1489,9 +1491,19 @@ function applyWdlPreset(mode) {
   } else if (mode === "d5") {
     const dbls = [2, 3, 6, 9, 13];
     WDL_78.forEach(g => WDL_SEL[g.n] = new Set(dbls.includes(g.n) ? g.dbl : g.rec));
+  } else if (mode === "d4t1") {
+    // 2^4 * 3 = 48 combinations = 48,000원 (match 6 사우샘프턴-웨스트햄 초접전 트리플)
+    const dbls = [2, 3, 9, 13];
+    const trps = [6];
+    WDL_78.forEach(g => WDL_SEL[g.n] = new Set(trps.includes(g.n) ? ["w","d","l"] : dbls.includes(g.n) ? g.dbl : g.rec));
   } else if (mode === "d6") {
     const dbls = [2, 3, 4, 6, 9, 13];
     WDL_78.forEach(g => WDL_SEL[g.n] = new Set(dbls.includes(g.n) ? g.dbl : g.rec));
+  } else if (mode === "d5t1") {
+    // 2^5 * 3 = 96 combinations = 96,000원 (10만원 한도 직전 최강 커버리지)
+    const dbls = [2, 3, 4, 9, 13];
+    const trps = [6];
+    WDL_78.forEach(g => WDL_SEL[g.n] = new Set(trps.includes(g.n) ? ["w","d","l"] : dbls.includes(g.n) ? g.dbl : g.rec));
   }
   renderWdl();
 }
@@ -1539,7 +1551,7 @@ function renderWdl() {
           <span class="wdl-type-badge ${tCls}">${tTxt}</span>
         </div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap">
-          <div class="m-team-names" style="font-size:13.5px">${g.h}<span class="vs">vs</span>${g.a}</div>
+          <div class="m-team-names">${g.h}<span class="vs">vs</span>${g.a}</div>
           <span class="wdl-pick-tip ${g.alert ? "alert" : ""}">${g.tip}</span>
         </div>
         <div class="wdl-btn-row">

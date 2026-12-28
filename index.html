@@ -6,8 +6,8 @@
 <title>프로토 승부식 154회 스포츠 통합 분석 보드</title>
 <style>
 :root {
-  --navy: #0a2246;
-  --navy-2: #12366b;
+  --navy: #1d4ed8;
+  --navy-2: #2563eb;
   --blue: #1d4ed8;
   --blue-bright: #2563eb;
   --blue-soft: #eff6ff;
@@ -39,7 +39,7 @@ button, input, select, textarea { font-family: inherit; }
 
 /* TOP SPORTS HEADER */
 .topbar {
-  background: linear-gradient(135deg, #071936 0%, #0f3266 60%, #163d7a 100%);
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 60%, #3b82f6 100%);
   color: #fff;
   padding: 14px 12px 12px;
   position: relative;
@@ -83,29 +83,29 @@ button, input, select, textarea { font-family: inherit; }
   font-weight: 900;
   letter-spacing: -0.025em;
 }
-.topbar h1 span { color: #ff5c5c; }
+.topbar h1 span { color: #ffe4e6; }
 .topbar-sub {
-  margin: 0 0 12px; font-size: 12.5px; color: #cbd5e1; line-height: 1.4;
+  margin: 0 0 12px; font-size: 12.5px; color: #eff6ff; line-height: 1.4;
 }
 .kpi-strip {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
 }
 .kpi {
-  background: rgba(255,255,255,0.1);
-  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.28);
   border-radius: 10px;
   padding: 7px 6px;
   text-align: center;
 }
 .kpi-v { font-size: clamp(13px, 3.6vw, 16px); font-weight: 900; color: #fff; line-height: 1.15; }
-.kpi-v.red { color: #ff8a8a; }
-.kpi-l { font-size: 10.5px; color: #bfdbfe; margin-top: 2px; white-space: nowrap; }
+.kpi-v.red { color: #fde68a; }
+.kpi-l { font-size: 10.5px; color: #dbeafe; margin-top: 2px; white-space: nowrap; }
 
 /* STICKY NAV TABS */
 .nav-wrap {
   position: sticky; top: 0; z-index: 20;
   background: #fff;
-  border-bottom: 2px solid var(--navy);
+  border-bottom: 2px solid #bfdbfe;
   box-shadow: 0 2px 8px rgba(10,34,70,0.08);
 }
 .nav {
@@ -381,7 +381,7 @@ button, input, select, textarea { font-family: inherit; }
 
 /* WDL 78 (축구토토 승무패 14경기) */
 .wdl-banner {
-  background: linear-gradient(135deg, #0a2246 0%, #1d4ed8 65%, #b91c1c 100%);
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 62%, #ef4444 100%);
   color: #fff; border-radius: 14px; padding: 13px 14px; margin-bottom: 10px;
   box-shadow: var(--shadow);
 }
@@ -395,7 +395,7 @@ button, input, select, textarea { font-family: inherit; }
 .wdl-banner h2 { margin: 0 0 3px; font-size: 16px; font-weight: 900; }
 .wdl-banner p { margin: 0; font-size: 11.5px; color: #dbeafe; line-height: 1.4; }
 .wdl-summary {
-  background: #fff; border: 2px solid var(--navy); border-radius: 13px;
+  background: #fff; border: 1.5px solid #93c5fd; border-radius: 13px;
   padding: 11px 12px; margin-bottom: 10px; box-shadow: var(--shadow);
   position: sticky; top: 43px; z-index: 15;
 }
@@ -440,7 +440,7 @@ button, input, select, textarea { font-family: inherit; }
   background: var(--blue); border-color: var(--blue); color: #fff;
 }
 .wdl-btn.on.rec {
-  background: var(--navy); border-color: var(--navy);
+  background: #2563eb; border-color: #1d4ed8;
 }
 .wdl-btn.on.dbl-hl {
   background: linear-gradient(180deg, var(--blue) 0%, #1e40af 100%);
@@ -490,7 +490,7 @@ button, input, select, textarea { font-family: inherit; }
 /* STICKY BOTTOM SLIP BAR */
 .slip-bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-  background: var(--navy);
+  background: #1e40af;
   color: #fff;
   border-top: 3px solid var(--red);
   padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
@@ -502,7 +502,7 @@ button, input, select, textarea { font-family: inherit; }
 }
 .slip-stats { min-width: 0; }
 .slip-top { font-size: 12px; color: #bfdbfe; font-weight: 700; }
-.slip-top b { color: #ff8a8a; font-weight: 900; }
+.slip-top b { color: #fde68a; font-weight: 900; }
 .slip-pay { font-size: 15px; font-weight: 900; color: #fff; white-space: nowrap; }
 .slip-btns { display: flex; gap: 6px; flex-shrink: 0; }
 .slip-btn-sub {
@@ -530,7 +530,7 @@ button, input, select, textarea { font-family: inherit; }
 }
 .modal-head {
   display: flex; align-items: center; justify-content: space-between;
-  border-bottom: 2px solid var(--navy); padding-bottom: 8px; margin-bottom: 10px;
+  border-bottom: 2px solid #bfdbfe; padding-bottom: 8px; margin-bottom: 10px;
 }
 .modal-title { font-size: 16px; font-weight: 900; color: var(--navy); margin: 0; }
 .modal-close {

@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>프로토 승부식 154회 조합 분석기</title>
+<style>
+:root {
+  --bg: #0b1116;
+  --surface: #121b22;
+  --surface-2: #18242d;
+  --line: rgba(255,255,255,0.09);
+  --line-strong: rgba(45,212,191,0.45);
+  --text: #eef4f7;
+  --muted: #93a7b5;
+  --dim: #687d8c;
+  --accent: #2dd4bf;
+  --accent-soft: rgba(45,212,191,0.14);
+  --gold: #f5b942;
+  --gold-soft: rgba(245,185,66,0.14);
+  --red: #f87171;
+  --blue: #60a5fa;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body { padding-bottom: 112px; }
+.app { max-width: 720px; margin: 0 auto; padding: 14px 12px 24px; }
+
+.hero {
+  background: linear-gradient(145deg, #10242c 0%, #0f171f 65%, #19211d 100%);
+  border: 1px solid rgba(45,212,191,0.28);
+  border-radius: 18px;
+  padding: 18px 16px;
+  margin-bottom: 12px;
+}
+.badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(45,212,191,0.28);
+}
+.badge.warn {
+  background: var(--gold-soft); color: var(--gold); border-color: rgba(245,185,66,0.28);
+}
+h1 { margin: 0 0 6px; font-size: 21px; letter-spacing: -0.02em; }
+.hero-sub { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.48; }
+
+.tabs {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  margin-bottom: 12px;
+}
+.tab {
+  background: var(--surface); border: 1px solid var(--line); color: var(--muted);
+  border-radius: 12px; padding: 10px 6px; font-size: 13px; font-weight: 700;
+  cursor: pointer; white-space: nowrap;
+}
+.tab.active {
+  background: var(--accent-soft); color: var(--accent); border-color: var(--line-strong);
+}
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 16px; padding: 14px; margin-bottom: 10px;
+}
+.card-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 8px;
+}
+.card-title { font-size: 15px; font-weight: 800; margin: 0; }
+.pill {
+  font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+  background: var(--surface-2); color: var(--gold); white-space: nowrap;
+}
+.combo-metrics {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  margin: 10px 0;
+}
+.metric {
+  background: var(--surface-2); border-radius: 10px; padding: 8px 6px; text-align: center;
+}
+.metric .lbl { font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+.metric .val { font-size: 16px; font-weight: 800; color: var(--text); }
+.metric .val.teal { color: var(--accent); }
+.metric .val.gold { color: var(--gold); }
+
+.pick-list { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 10px; }
+.pick-item {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.03); border: 1px solid var(--line);
+  border-radius: 10px; padding: 8px 10px; font-size: 12.5px;
+}
+.pick-item .meta { color: var(--muted); font-size: 11px; margin-top: 2px; }
+.pick-right { text-align: right; white-space: nowrap; }
+.pick-badge {
+  display: inline-block; font-size: 11px; font-weight: 800;
+  color: #06211e; background: var(--accent); padding: 2px 7px; border-radius: 6px;
+}
+.pick-odds { font-size: 12px; color: var(--gold); font-weight: 700; margin-top: 2px; }
+
+.btn {
+  width: 100%; border: none; border-radius: 11px; padding: 11px 12px;
+  font-size: 13px; font-weight: 800; cursor: pointer;
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--line);
+}
+.btn.primary {
+  background: linear-gradient(135deg, #2dd4bf, #14b8a6);
+  color: #06211e; border: none;
+}
+
+.filter-row {
+  display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px;
+}
+.chip {
+  flex: 0 0 auto; padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: var(--surface); border: 1px solid var(--line); color: var(--muted); cursor: pointer;
+}
+.chip.active {
+  background: var(--accent-soft); color: var(--accent); border-color: var(--line-strong);
+}
+
+.match-card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 14px; padding: 11px 12px; margin-bottom: 8px;
+}
+.match-top {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 11.5px; color: var(--muted); margin-bottom: 6px;
+}
+.league-tag {
+  background: var(--surface-2); color: var(--blue); padding: 2px 6px; border-radius: 5px;
+  font-weight: 700; font-size: 11px; margin-right: 5px;
+}
+.teams { font-size: 14px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.01em; }
+.odds-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.odds-grid.two { grid-template-columns: repeat(2, 1fr); }
+.odd-btn {
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px;
+  padding: 8px 4px; color: var(--text); cursor: pointer; text-align: center;
+  transition: transform 0.08s ease;
+}
+.odd-btn:active { transform: scale(0.97); }
+.odd-btn.selected {
+  background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
+}
+.odd-btn .o-lbl { font-size: 11px; color: var(--muted); }
+.odd-btn.selected .o-lbl { color: var(--accent); }
+.odd-btn .o-val { font-size: 15px; font-weight: 800; margin: 1px 0; }
+.odd-btn .o-prob { font-size: 10.5px; color: var(--dim); }
+.odd-btn.selected .o-prob { color: var(--text); }
+
+.controls-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px;
+}
+.ctrl label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.ctrl select, .ctrl input, textarea {
+  width: 100%; background: var(--surface-2); color: var(--text);
+  border: 1px solid var(--line); border-radius: 9px; padding: 8px; font-size: 13px;
+}
+textarea { min-height: 150px; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 11.5px; }
+
+.slip-bar {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  background: rgba(11,17,22,0.96); backdrop-filter: blur(10px);
+  border-top: 1px solid var(--line-strong);
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  z-index: 40;
+}
+.slip-inner {
+  max-width: 720px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.slip-stats { font-size: 12px; color: var(--muted); line-height: 1.4; }
+.slip-stats strong { color: var(--accent); font-size: 14px; }
+.slip-stats .gold { color: var(--gold); font-weight: 800; }
+.slip-actions { display: flex; gap: 6px; }
+.slip-btn {
+  padding: 9px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 800;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--text); cursor: pointer;
+  white-space: nowrap;
+}
+.slip-btn.copy { background: var(--accent); color: #06211e; border: none; }
+
+.note {
+  font-size: 11.5px; color: var(--dim); line-height: 1.5; margin-top: 12px; text-align: center;
+}
+.toast {
+  position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+  background: #14b8a6; color: #06211e; font-size: 12.5px; font-weight: 800;
+  padding: 9px 14px; border-radius: 999px; opacity: 0; pointer-events: none;
+  transition: opacity 0.2s ease; z-index: 90;
+}
+.toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div class="badge-row">
+      <span class="badge">프로토 승부식 154회</span>
+      <span class="badge">발매 중 21경기</span>
+      <span class="badge warn">참고용 배당·확률 계산</span>
+    </div>
+    <h1>프로토 실제 회차 조합 분석기</h1>
+    <p class="hero-sub">2026.12.28 19:40 기준 실제 발매 중 배당을 마진 제거 내재 확률로 환산해 안정형·균형형·고배당형 조합을 계산합니다.</p>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="auto">추천 조합</button>
+    <button class="tab" data-tab="matches">전체 21경기</button>
+    <button class="tab" data-tab="generator">조건 자동조합</button>
+  </nav>
+
+  <section class="panel active" id="panel-auto">
+    <div id="autoCombos"></div>
+    <p class="note">
+      * 자료 기준: 베트맨(betman.co.kr) 프로토 승부식 154회 공개 배당 (2026.12.28 19:40 기준, 마감 전 변동 가능)<br />
+      * 추정 확률은 배당 역수에서 마진을 제거해 독립 가정으로 곱한 통계 수치이며 적중·수익을 보장하지 않습니다.
+    </p>
+  </section>
+
+  <section class="panel" id="panel-matches">
+    <div class="filter-row" id="leagueFilters"></div>
+    <div id="matchList"></div>
+  </section>
+
+  <section class="panel" id="panel-generator">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">내 조건으로 자동 조합 만들기</h2>
+        <span class="pill">실시간 계산</span>
+      </div>
+      <div class="controls-grid">
+        <div class="ctrl">
+          <label for="genLegs">폴더 수</label>
+          <select id="genLegs">
+            <option value="2">2폴더</option>
+            <option value="3" selected>3폴더</option>
+            <option value="4">4폴더</option>
+          </select>
+        </div>
+        <div class="ctrl">
+          <label for="genMinOdds">최소 총 배당</label>
+          <input id="genMinOdds" type="number" step="0.1" value="2.2" />
+        </div>
+        <div class="ctrl">
+          <label for="genMaxOdds">최대 총 배당</label>
+          <input id="genMaxOdds" type="number" step="0.5" value="8.0" />
+        </div>
+      </div>
+      <div class="controls-grid">
+        <div class="ctrl">
+          <label for="genBet">투자금(원)</label>
+          <input id="genBet" type="number" step="1000" value="10000" />
+        </div>
+        <div class="ctrl">
+          <label for="genLeague">종목</label>
+          <select id="genLeague">
+            <option value="ALL">전체</option>
+            <option value="NBA">NBA</option>
+            <option value="EPL">EPL</option>
+            <option value="EFL챔">EFL챔</option>
+            <option value="A리그">A리그</option>
+          </select>
+        </div>
+        <div class="ctrl">
+          <label for="genSort">정렬</label>
+          <select id="genSort">
+            <option value="prob">추정 확률 높은순</option>
+            <option value="odds">총 배당 높은순</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn primary" id="runGenBtn">조건 맞는 상위 5조합 뽑기</button>
+    </div>
+    <div id="genResults"></div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">새 회차 데이터 교체 (JSON)</h2>
+        <span class="pill">다음 회차용</span>
+      </div>
+      <textarea id="jsonInput"></textarea>
+      <div style="margin-top:8px;">
+        <button class="btn" id="applyJsonBtn">이 데이터로 회차 갱신하기</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="slip-bar">
+  <div class="slip-inner">
+    <div class="slip-stats" id="slipStats">선택한 경기 없음 · 경기 버튼을 눌러 조합하세요.</div>
+    <div class="slip-actions">
+      <button class="slip-btn" id="clearSlipBtn">초기화</button>
+      <button class="slip-btn copy" id="copySlipBtn">조합 복사</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">복사했어요!</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const INITIAL_MATCHES = [
+    { no: 470, time: "12.29 09:30", league: "NBA", home: "토론토 랩터스", away: "뉴올리언스 펠리컨스", h: 1.38, d: null, a: 2.51 },
+    { no: 474, time: "12.29 10:00", league: "NBA", home: "보스턴 셀틱스", away: "클리블랜드 캐벌리어스", h: 1.13, d: null, a: 4.19 },
+    { no: 478, time: "12.29 11:00", league: "NBA", home: "피닉스 선즈", away: "골든스테이트 워리어스", h: 1.15, d: null, a: 3.94 },
+    { no: 482, time: "12.29 12:30", league: "NBA", home: "덴버 너게츠", away: "미네소타 팀버울브스", h: 1.32, d: null, a: 2.73 },
+    { no: 486, time: "12.29 17:45", league: "A리그", home: "멜버른 빅토리", away: "웰링턴 피닉스", h: 2.19, d: 3.40, a: 2.60 },
+    { no: 507, time: "12.30 03:00", league: "EFL챔", home: "렉섬", away: "블랙번 로버스", h: 1.66, d: 3.40, a: 4.15 },
+    { no: 511, time: "12.30 04:30", league: "EPL", home: "헐 시티", away: "리즈 유나이티드", h: 4.00, d: 3.35, a: 1.70 },
+    { no: 516, time: "12.30 04:30", league: "EPL", home: "토트넘 홋스퍼", away: "브라이턴&호브 앨비언", h: 2.55, d: 3.40, a: 2.22 },
+    { no: 521, time: "12.30 04:45", league: "EFL챔", home: "브리스틀 시티", away: "스토크 시티", h: 2.80, d: 3.15, a: 2.17 },
+    { no: 525, time: "12.30 04:45", league: "EFL챔", home: "번리", away: "링컨 시티", h: 2.10, d: 3.30, a: 2.80 },
+    { no: 529, time: "12.30 04:45", league: "EFL챔", home: "더비 카운티", away: "셰필드 유나이티드", h: 2.90, d: 3.25, a: 2.07 },
+    { no: 533, time: "12.30 04:45", league: "EFL챔", home: "미들즈브러", away: "볼턴 원더러스", h: 1.32, d: 4.65, a: 6.10 },
+    { no: 537, time: "12.30 04:45", league: "EFL챔", home: "밀월", away: "포츠머스", h: 1.92, d: 3.20, a: 3.30 },
+    { no: 541, time: "12.30 04:45", league: "EFL챔", home: "노리치 시티", away: "찰턴 애슬레틱", h: 1.43, d: 4.15, a: 5.10 },
+    { no: 545, time: "12.30 04:45", league: "EFL챔", home: "스완지 시티", away: "퀸즈파크 레인저스", h: 2.07, d: 3.45, a: 2.75 },
+    { no: 549, time: "12.30 04:45", league: "EFL챔", home: "왓포드", away: "울버햄튼 원더러스", h: 5.60, d: 4.10, a: 1.40 },
+    { no: 553, time: "12.30 04:45", league: "EFL챔", home: "웨스트브로미치 앨비언", away: "프레스턴 노스엔드", h: 1.30, d: 4.35, a: 7.30 },
+    { no: 559, time: "12.30 04:45", league: "EFL챔", home: "버밍엄 시티", away: "카디프 시티", h: 1.66, d: 3.95, a: 3.55 },
+    { no: 563, time: "12.30 05:15", league: "EFL챔", home: "사우샘프턴", away: "웨스트햄 유나이티드", h: 2.45, d: 3.55, a: 2.24 },
+    { no: 567, time: "12.30 05:15", league: "EPL", home: "에버턴", away: "맨체스터 시티", h: 4.10, d: 3.90, a: 1.57 },
+    { no: 608, time: "12.30 17:40", league: "A리그", home: "브리즈번 로어", away: "퍼스 글로리", h: 1.78, d: 3.55, a: 3.40 }
+  ];
+
+  let matches = INITIAL_MATCHES.slice();
+  let selectedLeague = "ALL";
+  let slip = new Map(); // matchNo -> { match, pick: 'h'|'d'|'a', label, odds, prob }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 1500);
+  }
+
+  function fairProbs(m) {
+    const invH = 1 / m.h;
+    const invD = m.d ? 1 / m.d : 0;
+    const invA = 1 / m.a;
+    const sum = invH + invD + invA;
+    return {
+      h: invH / sum,
+      d: m.d ? invD / sum : 0,
+      a: invA / sum,
+      payout: 1 / sum
+    };
+  }
+
+  function bestPick(m) {
+    const p = fairProbs(m);
+    const opts = [
+      { key: "h", label: "승", odds: m.h, prob: p.h },
+      { key: "a", label: "패", odds: m.a, prob: p.a }
+    ];
+    if (m.d) opts.push({ key: "d", label: "무", odds: m.d, prob: p.d });
+    opts.sort((x, y) => y.prob - x.prob);
+    return opts[0];
+  }
+
+  function calcCombo(legs) {
+    let odds = 1, prob = 1;
+    legs.forEach(l => { odds *= l.odds; prob *= l.prob; });
+    return { odds, prob };
+  }
+
+  function renderComboCard(title, pill, legs, bet = 10000) {
+    const c = calcCombo(legs);
+    const ret = Math.round(bet * c.odds);
+    const items = legs.map(l => `
+      <div class="pick-item">
+        <div>
+          <strong>${l.match.home} vs ${l.match.away}</strong>
+          <div class="meta">${l.match.no}번 · ${l.match.league} · ${l.match.time}</div>
+        </div>
+        <div class="pick-right">
+          <span class="pick-badge">${l.label} ${(l.prob * 100).toFixed(1)}%</span>
+          <div class="pick-odds">${l.odds.toFixed(2)}배</div>
+        </div>
+      </div>
+    `).join("");
+    const payload = encodeURIComponent(JSON.stringify(legs.map(l => ({ no: l.match.no, pick: l.key }))));
+    return `
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">${title}</h2>
+          <span class="pill">${pill}</span>
+        </div>
+        <div class="combo-metrics">
+          <div class="metric"><div class="lbl">총 배당</div><div class="val gold">${c.odds.toFixed(2)}배</div></div>
+          <div class="metric"><div class="lbl">추정 확률</div><div class="val teal">${(c.prob * 100).toFixed(1)}%</div></div>
+          <div class="metric"><div class="lbl">${(bet/10000)}만원 예상</div><div class="val">${ret.toLocaleString()}원</div></div>
+        </div>
+        <div class="pick-list">${items}</div>
+        <button class="btn primary load-combo-btn" data-combo="${payload}">이 조합 내 슬립에 담기</button>
+      </div>
+    `;
+  }
+
+  function buildAutoCombos() {
+    const ranked = matches.map(m => ({ match: m, ...bestPick(m) }))
+      .map(x => ({ match: x.match, key: x.key, label: x.label, odds: x.odds, prob: x.prob }))
+      .sort((a, b) => b.prob - a.prob);
+
+    const safe = ranked.slice(0, 3);
+    const balPool = ranked.filter(x => x.odds >= 1.32 && x.odds <= 1.95);
+    const balanced = balPool.slice(0, 3);
+
+    const midDogs = matches
+      .map(m => {
+        const p = fairProbs(m);
+        const list = [
+          { match: m, key: "h", label: "승", odds: m.h, prob: p.h },
+          { match: m, key: "a", label: "패", odds: m.a, prob: p.a }
+        ];
+        if (m.d) list.push({ match: m, key: "d", label: "무", odds: m.d, prob: p.d });
+        return list;
+      })
+      .flat()
+      .filter(x => x.odds >= 1.85 && x.odds <= 2.70)
+      .sort((a, b) => b.prob - a.prob);
+
+    const used = new Set();
+    const high = [];
+    for (const item of midDogs) {
+      if (used.has(item.match.no)) continue;
+      high.push(item);
+      used.add(item.match.no);
+      if (high.length === 3) break;
+    }
+
+    const html = [
+      safe.length ? renderComboCard("🛡️ 안정형 3폴더 (최고 확률 조합)", "저배당 · 확률 우선", safe) : "",
+      balanced.length ? renderComboCard("⚖️ 균형형 3폴더 (배당·확률 밸런스)", "중배당 추천", balanced) : "",
+      high.length ? renderComboCard("🚀 고배당형 3폴더 (기대 수익 중심)", "고위험 · 참고용", high) : ""
+    ].join("");
+    document.getElementById("autoCombos").innerHTML = html;
+
+    document.querySelectorAll(".load-combo-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const arr = JSON.parse(decodeURIComponent(btn.dataset.combo));
+        slip.clear();
+        arr.forEach(item => {
+          const m = matches.find(x => x.no === item.no);
+          if (!m) return;
+          const p = fairProbs(m);
+          const lblMap = { h: "승", d: "무", a: "패" };
+          slip.set(m.no, { match: m, key: item.pick, label: lblMap[item.pick], odds: m[item.pick], prob: p[item.pick] });
+        });
+        updateSlipBar();
+        renderMatches();
+        showToast("조합을 슬립에 담았어요!");
+      });
+    });
+  }
+
+  function renderLeagueFilters() {
+    const leagues = ["ALL", ...Array.from(new Set(matches.map(m => m.league)))];
+    document.getElementById("leagueFilters").innerHTML = leagues.map(l => `
+      <button class="chip ${selectedLeague === l ? "active" : ""}" data-league="${l}">
+        ${l === "ALL" ? "전체 " + matches.length : l}
+      </button>
+    `).join("");
+    document.querySelectorAll(".chip").forEach(c => {
+      c.addEventListener("click", () => {
+        selectedLeague = c.dataset.league;
+        renderLeagueFilters();
+        renderMatches();
+      });
+    });
+  }
+
+  function renderMatches() {
+    const list = selectedLeague === "ALL" ? matches : matches.filter(m => m.league === selectedLeague);
+    document.getElementById("matchList").innerHTML = list.map(m => {
+      const p = fairProbs(m);
+      const sel = slip.get(m.no);
+      const btn = (key, lbl, odds, prob) => `
+        <button class="odd-btn ${sel && sel.key === key ? "selected" : ""}" data-no="${m.no}" data-key="${key}">
+          <div class="o-lbl">${lbl}</div>
+          <div class="o-val">${odds.toFixed(2)}</div>
+          <div class="o-prob">${(prob * 100).toFixed(1)}%</div>
+        </button>
+      `;
+      return `
+        <div class="match-card">
+          <div class="match-top">
+            <div><span class="league-tag">${m.league}</span>${m.no}번 · ${m.time}</div>
+            <div>환급률 ${(p.payout * 100).toFixed(1)}%</div>
+          </div>
+          <div class="teams">${m.home} vs ${m.away}</div>
+          <div class="odds-grid ${m.d ? "" : "two"}">
+            ${btn("h", "승", m.h, p.h)}
+            ${m.d ? btn("d", "무", m.d, p.d) : ""}
+            ${btn("a", "패", m.a, p.a)}
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    document.querySelectorAll(".odd-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        const no = Number(b.dataset.no);
+        const key = b.dataset.key;
+        const m = matches.find(x => x.no === no);
+        const cur = slip.get(no);
+        if (cur && cur.key === key) {
+          slip.delete(no);
+        } else {
+          const p = fairProbs(m);
+          const lblMap = { h: "승", d: "무", a: "패" };
+          slip.set(no, { match: m, key, label: lblMap[key], odds: m[key], prob: p[key] });
+        }
+        renderMatches();
+        updateSlipBar();
+      });
+    });
+  }
+
+  function updateSlipBar() {
+    const el = document.getElementById("slipStats");
+    if (slip.size === 0) {
+      el.innerHTML = "선택한 경기 없음 · 경기 버튼을 눌러 조합하세요.";
+      return;
+    }
+    const legs = Array.from(slip.values());
+    const c = calcCombo(legs);
+    el.innerHTML = `<strong>${legs.length}폴더</strong> · 총 배당 <span class="gold">${c.odds.toFixed(2)}배</span><br />추정 확률 ${(c.prob * 100).toFixed(1)}% · 1만원 → ${Math.round(c.odds * 10000).toLocaleString()}원`;
+  }
+
+  function generateCombinations() {
+    const k = Number(document.getElementById("genLegs").value);
+    const minOdds = Number(document.getElementById("genMinOdds").value) || 1;
+    const maxOdds = Number(document.getElementById("genMaxOdds").value) || 999;
+    const bet = Number(document.getElementById("genBet").value) || 10000;
+    const league = document.getElementById("genLeague").value;
+    const sortBy = document.getElementById("genSort").value;
+
+    const pool = (league === "ALL" ? matches : matches.filter(m => m.league === league))
+      .map(m => ({ match: m, ...bestPick(m) }))
+      .map(x => ({ match: x.match, key: x.key, label: x.label, odds: x.odds, prob: x.prob }))
+      .slice(0, 14);
+
+    const results = [];
+    function dfs(start, chosen) {
+      if (chosen.length === k) {
+        const c = calcCombo(chosen);
+        if (c.odds >= minOdds && c.odds <= maxOdds) {
+          results.push({ legs: chosen.slice(), odds: c.odds, prob: c.prob });
+        }
+        return;
+      }
+      for (let i = start; i < pool.length; i++) {
+        chosen.push(pool[i]);
+        dfs(i + 1, chosen);
+        chosen.pop();
+      }
+    }
+    dfs(0, []);
+
+    results.sort((a, b) => sortBy === "odds" ? b.odds - a.odds : b.prob - a.prob);
+    const top = results.slice(0, 5);
+    const container = document.getElementById("genResults");
+    if (!top.length) {
+      container.innerHTML = `<div class="card"><p class="hero-sub" style="margin:0;">조건에 맞는 조합이 없어요. 최소/최대 배당 범위를 조금 넓혀 보세요.</p></div>`;
+      return;
+    }
+    container.innerHTML = top.map((r, idx) => renderComboCard(`추천 #${idx + 1}`, `${k}폴더`, r.legs, bet)).join("");
+    document.querySelectorAll(".load-combo-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const arr = JSON.parse(decodeURIComponent(btn.dataset.combo));
+        slip.clear();
+        arr.forEach(item => {
+          const m = matches.find(x => x.no === item.no);
+          if (!m) return;
+          const p = fairProbs(m);
+          const lblMap = { h: "승", d: "무", a: "패" };
+          slip.set(m.no, { match: m, key: item.pick, label: lblMap[item.pick], odds: m[item.pick], prob: p[item.pick] });
+        });
+        updateSlipBar();
+        renderMatches();
+        showToast("조합을 슬립에 담았어요!");
+      });
+    });
+  }
+
+  document.querySelectorAll(".tab").forEach(t => {
+    t.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(x => x.classList.remove("active"));
+      t.classList.add("active");
+      document.getElementById("panel-" + t.dataset.tab).classList.add("active");
+    });
+  });
+
+  document.getElementById("clearSlipBtn").addEventListener("click", () => {
+    slip.clear();
+    renderMatches();
+    updateSlipBar();
+  });
+
+  document.getElementById("copySlipBtn").addEventListener("click", async () => {
+    if (!slip.size) { showToast("먼저 경기를 선택해 주세요"); return; }
+    const legs = Array.from(slip.values());
+    const c = calcCombo(legs);
+    const text = `[프로토 승부식 154회 조합]\n` +
+      legs.map(l => `- ${l.match.no}번 ${l.match.home} vs ${l.match.away} : ${l.label} (${l.odds.toFixed(2)})`).join("\n") +
+      `\n총 배당: ${c.odds.toFixed(2)}배 / 추정 확률: ${(c.prob * 100).toFixed(1)}%`;
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast("조합 문구를 복사했어요!");
+    } catch (e) {
+      prompt("아래 문구를 복사하세요", text);
+    }
+  });
+
+  document.getElementById("runGenBtn").addEventListener("click", generateCombinations);
+
+  document.getElementById("jsonInput").value = JSON.stringify(INITIAL_MATCHES, null, 2);
+  document.getElementById("applyJsonBtn").addEventListener("click", () => {
+    try {
+      const parsed = JSON.parse(document.getElementById("jsonInput").value);
+      if (!Array.isArray(parsed) || !parsed.length) throw new Error("배열 형식이어야 합니다.");
+      matches = parsed;
+      slip.clear();
+      buildAutoCombos();
+      renderLeagueFilters();
+      renderMatches();
+      updateSlipBar();
+      showToast("새 회차 데이터를 반영했어요!");
+    } catch (e) {
+      showToast("JSON 형식을 확인해 주세요");
+    }
+  });
+
+  buildAutoCombos();
+  renderLeagueFilters();
+  renderMatches();
+  updateSlipBar();
+  generateCombinations();
+})();
+</script>
+</body>
+</html>
